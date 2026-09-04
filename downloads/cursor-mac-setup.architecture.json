@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Cursor on Mac — Current Setup",
+    "locale": "en",
+    "output": "cursor-mac-setup.html",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "main-path",
+        "label": "Mac to Cloud Agent",
+        "focus": ["mac-user", "cursor-desktop", "cursor-cloud", "agent-runtime", "github"],
+        "note": "Primary path from Mac Cursor through Cursor Cloud into the agent VM and GitHub."
+      },
+      {
+        "id": "skills-layer",
+        "label": "Skills",
+        "focus": ["cursor-desktop", "agent-runtime", "skills"],
+        "note": "Archify and other agent skills load into the agent runtime."
+      },
+      {
+        "id": "mcp-integrations",
+        "label": "MCP integrations",
+        "focus": ["agent-runtime", "mcp", "google", "supabase"],
+        "note": "Connected MCP servers the agent can call for Google and Supabase work."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "mac-user",
+      "type": "external",
+      "label": "You",
+      "sublabel": "Mac",
+      "pos": [40, 280],
+      "size": [120, 60]
+    },
+    {
+      "id": "cursor-desktop",
+      "type": "frontend",
+      "label": "Cursor Desktop",
+      "sublabel": "macOS app",
+      "tag": "Composer / Agent",
+      "pos": [220, 280],
+      "size": [150, 64]
+    },
+    {
+      "id": "skills",
+      "type": "backend",
+      "label": "Agent Skills",
+      "sublabel": "~/.agents/skills",
+      "tag": "Archify + built-ins",
+      "pos": [220, 120],
+      "size": [150, 64]
+    },
+    {
+      "id": "cursor-cloud",
+      "type": "cloud",
+      "label": "Cursor Cloud",
+      "sublabel": "Agents + env",
+      "tag": "Personal",
+      "pos": [440, 280],
+      "size": [150, 64]
+    },
+    {
+      "id": "agent-runtime",
+      "type": "backend",
+      "label": "Cloud Agent VM",
+      "sublabel": "Linux runtime",
+      "tag": "This session",
+      "pos": [660, 280],
+      "size": [160, 64]
+    },
+    {
+      "id": "mcp",
+      "type": "messagebus",
+      "label": "MCP Bridge",
+      "sublabel": "tool servers",
+      "pos": [660, 120],
+      "size": [160, 60]
+    },
+    {
+      "id": "github",
+      "type": "external",
+      "label": "GitHub",
+      "sublabel": "hoonnastud/FirstOne",
+      "brand": "github",
+      "pos": [900, 280],
+      "size": [150, 64]
+    },
+    {
+      "id": "google",
+      "type": "external",
+      "label": "Google",
+      "sublabel": "Gmail · Drive · Calendar",
+      "pos": [520, 40],
+      "size": [170, 60]
+    },
+    {
+      "id": "supabase",
+      "type": "database",
+      "label": "Supabase",
+      "sublabel": "MCP project tools",
+      "pos": [760, 40],
+      "size": [150, 60]
+    },
+    {
+      "id": "archify",
+      "type": "backend",
+      "label": "Archify",
+      "sublabel": "diagram skill",
+      "tag": "v2.17",
+      "pos": [40, 120],
+      "size": [130, 60]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Mac (local)",
+      "wraps": ["mac-user", "cursor-desktop", "skills", "archify"]
+    },
+    {
+      "kind": "region",
+      "label": "Cursor Cloud",
+      "wraps": ["cursor-cloud", "agent-runtime", "mcp"]
+    },
+    {
+      "kind": "security-group",
+      "label": "Connected MCP services",
+      "wraps": ["google", "supabase"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "user-to-cursor",
+      "from": "mac-user",
+      "to": "cursor-desktop",
+      "label": "chat / tasks",
+      "variant": "emphasis",
+      "labelDy": 54
+    },
+    {
+      "id": "cursor-to-cloud",
+      "from": "cursor-desktop",
+      "to": "cursor-cloud",
+      "label": "launch / sync",
+      "labelDy": -28
+    },
+    {
+      "id": "cloud-to-agent",
+      "from": "cursor-cloud",
+      "to": "agent-runtime",
+      "label": "run agent",
+      "labelDy": 42
+    },
+    {
+      "id": "agent-to-github",
+      "from": "agent-runtime",
+      "to": "github",
+      "label": "git + gh",
+      "labelDy": -28
+    },
+    {
+      "id": "archify-to-skills",
+      "from": "archify",
+      "to": "skills",
+      "label": "installed",
+      "labelDy": -28
+    },
+    {
+      "id": "skills-to-cursor",
+      "from": "skills",
+      "to": "cursor-desktop",
+      "label": "load skill",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelAt": [343, 198]
+    },
+    {
+      "id": "skills-to-agent",
+      "from": "skills",
+      "to": "agent-runtime",
+      "label": "copied into runtime",
+      "variant": "dashed",
+      "fromSide": "right",
+      "toSide": "top",
+      "labelAt": [520, 200]
+    },
+    {
+      "id": "agent-to-mcp",
+      "from": "agent-runtime",
+      "to": "mcp",
+      "label": "tool calls",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "labelDx": 56
+    },
+    {
+      "id": "mcp-to-google",
+      "from": "mcp",
+      "to": "google",
+      "label": "Gmail / Drive / Cal",
+      "variant": "dashed",
+      "fromSide": "left",
+      "toSide": "bottom",
+      "labelAt": [560, 114]
+    },
+    {
+      "id": "mcp-to-supabase",
+      "from": "mcp",
+      "to": "supabase",
+      "label": "SQL / projects",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "labelDy": 18
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Mac local",
+      "items": [
+        "Cursor Desktop is the Mac app entry point",
+        "Archify installed under ~/.agents/skills/archify (v2.17)"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "This Cloud Agent",
+      "items": [
+        "Personal env · repo github.com/hoonnastud/FirstOne",
+        "Runtime has Archify plus Cursor cloud skills"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "MCP connected here",
+      "items": [
+        "Gmail, Google Drive, Google Calendar",
+        "Supabase, cursor-cloud, cursor-subscriptions"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Evidence note",
+      "items": [
+        "Drawn from this agent session’s live config",
+        "This run’s launch source was mobile; Mac Desktop topology is the local counterpart"
+      ]
+    }
+  ]
+}
